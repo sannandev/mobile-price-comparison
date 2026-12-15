@@ -1,0 +1,9 @@
+.venv/
+.agents/
+backup/
+__pycache__/
+*.pyc
+.DS_Store
+.git/
+.vscode/
+.env

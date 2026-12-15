@@ -1,0 +1,9 @@
+.venv/
+.agents/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+.vscode/
+.streamlit/secrets.toml
