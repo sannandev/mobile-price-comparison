@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MobileCompare</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#131c38;--muted:#586481;--line:#dee4ef;--blue:#4844de}
+body{margin:0;background:#f5f7fc;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main,header>div{width:min(1180px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header>div,.row,nav,.logo,.stats,.tools,.offer{display:flex;align-items:center;gap:12px}
+header>div,.row,.offer{justify-content:space-between}
+header>div{height:74px}
+.logo{font-size:21px;font-weight:800;letter-spacing:-1px;gap:8px}
+.logo span span{color:var(--blue)}
+button,input,select,a{font:inherit;color:inherit}
+button,select,a{cursor:pointer}
+button,select,input,.link{background:white;border:1px solid var(--line);border-radius:11px;padding:11px 15px;font-size:14px;font-weight:550}
+button:hover,select:hover,.link:hover{border-color:var(--blue);color:var(--blue)}
+:focus-visible{outline:3px solid #8797ff;outline-offset:2px}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:26px 0;background:radial-gradient(circle at 82% 110%,#7571fa,transparent 45%),linear-gradient(115deg,#101835,#22245b);border-radius:24px;color:white;padding:34px 4%}
+.art{position:absolute;height:100%;right:1%;top:0;z-index:-1}
+.eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:750;color:#8ff1db;text-transform:uppercase}
+h1{font-size:clamp(32px,4vw,54px);line-height:1.1;letter-spacing:-.055em;margin:12px 0}
+h1 span{color:#aaaaff}
+.hero p{margin:0;color:#d0d6ed}
+.stats{margin-top:28px;gap:24px}
+.stats div+div{padding-left:24px;border-left:1px solid #ffffff36}
+.stats b{display:block;font-size:24px;letter-spacing:-1px}
+.stats small{color:#d0d6ed}
+nav{gap:24px;border-bottom:1px solid var(--line)}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 0;font-size:16px;color:var(--muted)}
+nav button[aria-pressed=true]{color:var(--blue);border-color:currentColor}
+.tools{margin:20px 0 14px;flex-wrap:wrap}
+input{flex:1;min-width:200px;font-weight:400;padding-left:44px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' stroke='%23616f91' stroke-width='2' fill='none'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13L19 19'/%3E%3C/svg%3E") no-repeat 15px center}
+select,input{height:46px}
+#count,footer,small,.note{color:var(--muted);font-size:13px}
+#reset{border:none;background:none;color:var(--blue);padding:6px}
+#results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:18px;margin-top:12px}
+article,dialog{background:white;border-radius:20px;border:1px solid var(--line);padding:20px;box-shadow:0 6px 18px #172a5507}
+article{max-width:580px;display:flex;flex-direction:column;gap:15px}
+.badge{color:#067057;background:#def9ef;font-size:13px;font-weight:700;border-radius:8px;padding:5px 10px}
+.save{padding:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+[aria-pressed=true].save,#saved[aria-pressed=true]{color:#ce275d;background:#fff0f5;border-color:#ffc9dc}
+.product{display:flex;gap:16px;align-items:center;flex:1}
+.photo{width:93px;height:109px;object-fit:contain;flex:none}
+.fallback{display:grid;place-items:center;background:#f3f5fc;border-radius:12px;color:#6667c8}
+h2{font-size:18px;line-height:1.35;letter-spacing:-.5px;margin:4px 0}
+.offer{padding:10px 0;border-top:1px solid #edf0f7;font-size:14px}
+.offer b{font-size:18px;letter-spacing:-.6px}
+.low,.stock{color:#00765c}
+.out{color:#b33349}
+.primary,.link{display:block;text-align:center;text-decoration:none;background:#eeefff;color:#413bc6;border:none;font-weight:650}
+.primary:hover,.link:hover{background:var(--blue);color:white}
+footer{padding:36px 0;text-align:center}
+dialog{width:min(500px,94%);color:inherit;padding:24px}
+dialog::backdrop{background:#10183199;backdrop-filter:blur(4px)}
+dialog section{margin-top:18px}
+dialog .offer{margin-top:8px}
+.link{margin-top:10px}
+#more{display:block;margin:24px auto}
+[hidden]{display:none!important}
+@media(max-width:980px){.art{right:-10%;opacity:.65}.hero p{max-width:55%}.tools input{flex-basis:100%}.tools select{flex:auto}}
+@media(max-width:740px){
+.art{display:none}.hero{padding:24px 18px;margin:16px 0}.hero p{max-width:none;font-size:14px}
+.stats{gap:12px}.stats div+div{padding-left:12px}.stats b{font-size:20px}.stats small{font-size:11px}
+nav{gap:16px}nav button{font-size:14px}.tools{gap:8px}.tools select{width:45%;padding:8px;font-size:13px}
+.logo{font-size:18px}header button{padding:9px}header>div{height:62px}article{max-width:none;padding:16px}
+}
+</style>
+</head>
+<body>
+<header><div>
+<div class="logo"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#4844de"/><path d="M10 24V15M18 24V9M26 24V18" stroke="white" stroke-width="4" stroke-linecap="round"/></svg><span>Mobile<span>Compare</span></span></div>
+<button id="saved" aria-pressed="false">♡ Saved <span id="total"></span></button>
+</div></header>
+<main>
+<section class="hero">
+<svg class="art" viewBox="0 0 490 300" aria-hidden="true">
+<defs>
+<linearGradient id="metal" x2="1" y2="1"><stop stop-color="#f6f7ff"/><stop offset=".45" stop-color="#b5b4ec"/><stop offset="1" stop-color="#7775bd"/></linearGradient>
+<linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#101035"/><stop offset=".5" stop-color="#5246ec"/><stop offset="1" stop-color="#a8fff3"/></linearGradient>
+<radialGradient id="lens"><stop stop-color="#11152b"/><stop offset=".45" stop-color="#303960"/><stop offset=".6" stop-color="#04061a"/><stop offset=".88" stop-color="#161931"/><stop offset="1" stop-color="#797bac"/></radialGradient>
+<circle id="camera" r="15" fill="url(#lens)" stroke="#eeeaff" stroke-width="2"/>
+<clipPath id="screen"><rect width="151" height="306" rx="22"/></clipPath>
+</defs>
+<g fill="none" stroke="#fff" opacity=".16"><circle cx="248" cy="210" r="189"/><circle cx="248" cy="210" r="222"/></g>
+<g transform="translate(85 88) rotate(-13)">
+<rect width="158" height="320" rx="26" fill="url(#metal)" stroke="#eeedff" stroke-width="3"/>
+<rect x="10" y="10" width="79" height="81" rx="20" fill="#a2a3d8" stroke="#fff"/>
+<use href="#camera" x="31" y="32"/><use href="#camera" x="31" y="69"/><use href="#camera" x="67" y="51"/><circle cx="67" cy="24" r="6" fill="#fffadc"/>
+</g>
+<g transform="translate(261 27) rotate(13)">
+<rect x="-7" y="-7" width="165" height="320" rx="29" fill="#090d24" stroke="url(#metal)" stroke-width="4"/>
+<g clip-path="url(#screen)">
+<rect width="151" height="306" fill="url(#glass)"/>
+<path d="M-50 250Q0 90 200 55Q30 100 40 310" fill="url(#metal)"/>
+<path d="M-20 240Q160 195 180 20V320H-20" fill="url(#glass)"/>
+<path d="M-20 260Q90 245 170 150V320H-20" fill="#15124f"/>
+<rect x="52" y="8" width="47" height="13" rx="7" fill="#050718"/>
+</g></g>
+</svg>
+<div class="eyebrow" id="date"></div>
+<h1>Compare phones.<br><span>Find a better price.</span></h1>
+<p>Explore prices from LDLC and Electro Dépôt side by side.</p>
+<div class="stats" id="stats"></div>
+</section>
+<nav><button id="compare">Compare prices</button><button id="catalogue">All smartphones</button></nav>
+<div class="tools">
+<input id="search" type="search" placeholder="Search by model, brand or storage" aria-label="Search phones">
+<select id="filter" aria-label="Brand or store"></select>
+<select id="availability" aria-label="Availability"></select>
+<select id="sort" aria-label="Sort results"></select>
+</div>
+<div class="row"><span id="count" role="status"></span><button id="reset">Reset filters</button></div>
+<div id="results"></div>
+<button id="more">Show more</button>
+<footer>MobileCompare · ESILV web scraping project<br>Prices and stock reflect the collection dates. Verify model specifications and shipping costs with each retailer.</footer>
+</main>
+<dialog id="details" aria-label="Offer details"><div class="row"><strong>Offer details</strong><button id="close" aria-label="Close">✕</button></div><div id="offers"></div></dialog>
+<script type="application/json" id="dataset">__DATA__</script>
+<script>
+const {products,matches}=JSON.parse(document.getElementById('dataset').textContent)
+const $=id=>document.getElementById(id)
+const euros=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'})
+const price=n=>euros.format(n)
+function el(tag,text,cls){
+  const node=document.createElement(tag)
+  if(text!=null) node.textContent=text
+  if(cls) node.className=cls
+  return node
+}
+function url(value){
+  try{
+    const u=new URL(value)
+    if(['https:','http:'].includes(u.protocol)) return u.href
+  }catch{}
+}
+function side(row,suffix){
+  const item={}
+  for(const key of Object.keys(products[0]||{})) item[key]=row[key+'_'+suffix]
+  return item
+}
+function listing(items){
+  const name=items[0].product_name
+  const prices=items.map(p=>Number(p.price_eur))
+  const min=Math.min(...prices)
+  return {items,name,min,gap:Math.max(...prices)-min,key:items.map(p=>p.product_url).join('|'),
+    group:items.length===2?name.split(' ')[0]:items[0].website}
+}
+const rows={
+  compare:matches.map(m=>listing([side(m,'ldlc'),side(m,'electro')])),
+  catalogue:products.map(p=>listing([p]))
+}
+const dates=products.map(p=>p.extraction_date).filter(Boolean).sort()
+const date=s=>new Date(s+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+$('date').textContent='Price snapshot · '+[...new Set([dates[0],dates.at(-1)])].filter(Boolean).map(date).join(' – ')
+for(const [value,label] of [[products.length,'Listings'],[matches.length,'Possible matches'],[price(Math.max(0,...rows.compare.map(r=>r.gap))),'Largest gap']]){
+  const stat=el('div')
+  stat.append(el('b',value),el('small',label))
+  $('stats').append(stat)
+}
+let mode='compare',savedOnly=false,limit=12
+const saved=new Set()
+try{
+  const keys=JSON.parse(localStorage.getItem('savedPhones')||'[]')
+  for(const row of Object.values(rows).flat()) if(keys.includes(row.key)) saved.add(row.key)
+}catch{}
+function stock(p){
+  const status=p.availability
+  return el('small',status==='Unknown'?'Stock unknown':status,status==='In Stock'?'stock':status==='Out of Stock'?'out':'')
+}
+function offer(p,row){
+  const line=el('div',null,'offer')
+  const store=el('div',p.website)
+  store.append(el('br'),stock(p))
+  line.append(store,el('b',price(p.price_eur),row.gap && Number(p.price_eur)===row.min?'low':''))
+  return line
+}
+function details(row){
+  const box=$('offers')
+  box.replaceChildren()
+  if(row.items.length===2) box.append(el('p','Possible match. Check storage, colour and model before buying.','note'))
+  for(const p of row.items){
+    const block=el('section')
+    block.append(el('h2',p.product_name),offer(p,row))
+    const rating=Number(p.rating)>0?'★ '+Number(p.rating).toFixed(1)+' / 5 · '+Number(p.review_count||0)+' reviews':'Rating unavailable'
+    block.append(el('small',rating+' · '+date(p.extraction_date)))
+    const href=url(p.product_url)
+    if(href){
+      const link=el('a','View on '+p.website+' ↗','link')
+      Object.assign(link,{href,target:'_blank',rel:'noopener noreferrer'})
+      block.append(link)
+    }
+    box.append(block)
+  }
+  $('details').showModal()
+}
+function card(row){
+  const c=el('article')
+  const head=el('div',null,'row')
+  const heart=el('button',null,'save')
+  function sync(){
+    const active=saved.has(row.key)
+    heart.textContent=active?'♥':'♡'
+    heart.style.fontSize='22px'
+    heart.setAttribute('aria-pressed',active)
+    heart.setAttribute('aria-label','Save '+row.name)
+    $('total').textContent=saved.size
+  }
+  sync()
+  heart.onclick=()=>{
+    if(saved.has(row.key)) saved.delete(row.key)
+    else saved.add(row.key)
+    try{localStorage.setItem('savedPhones',JSON.stringify([...saved]))}catch{}
+    sync()
+    if(savedOnly) render()
+  }
+  head.append(el('span',row.items.length===2?price(row.gap)+' difference':row.group,'badge'),heart)
+  const product=el('div',null,'product')
+  const img=el('img',null,'photo')
+  img.alt=''
+  img.loading='lazy'
+  img.referrerPolicy='no-referrer'
+  const fallback=el('div',row.name.split(' ')[0].slice(0,8),'photo fallback')
+  const sources=row.items.map(p=>url(p.image_url)).filter(Boolean)
+  product.append(img,el('h2',row.name))
+  img.onerror=()=>sources.length?img.src=sources.shift():img.replaceWith(fallback)
+  img.onerror()
+  const prices=el('div')
+  for(const p of row.items) prices.append(offer(p,row))
+  const button=el('button',row.items.length===2?'Compare offers →':'View details →','primary')
+  button.onclick=()=>details(row)
+  c.append(head,product,prices,button)
+  return c
+}
+function normalize(s){
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'').replace(/(\d)gb/g,'$1go')
+}
+function render(){
+  const q=normalize($('search').value)
+  const group=$('filter').value,stockFilter=$('availability').value
+  const list=rows[mode].filter(r=>
+    (!savedOnly||saved.has(r.key)) && (!group||r.group===group) &&
+    r.items.some(p=>normalize(p.product_name).includes(q)) &&
+    (!stockFilter||r.items.some(p=>p.availability===stockFilter)))
+  const order=$('sort').value
+  list.sort((a,b)=>order==='Largest difference'?b.gap-a.gap:order==='Name A–Z'?a.name.localeCompare(b.name):
+    (order==='Lowest price'?1:-1)*(a.min-b.min))
+  $('total').textContent=saved.size
+  $('saved').setAttribute('aria-pressed',savedOnly)
+  $('count').textContent=list.length+(savedOnly?' saved':'')+(mode==='compare'?' possible matches':' listings')
+  $('results').replaceChildren(...list.slice(0,limit).map(card))
+  $('more').hidden=list.length<=limit
+  if(!list.length) $('results').append(el('p',savedOnly?'No saved results in this tab. Try the other tab or reset filters.':'No results. Try a different model or reset filters.'))
+}
+function options(id,values,label){
+  const opts=values.map(v=>new Option(v,v))
+  if(label) opts.unshift(new Option(label,''))
+  $(id).replaceChildren(...opts)
+}
+function refresh(){limit=12;render()}
+function tab(next){
+  mode=next
+  for(const id of Object.keys(rows)) $(id).setAttribute('aria-pressed',id===mode)
+  const compare=mode==='compare'
+  options('filter',[...new Set(rows[mode].map(r=>r.group))].sort(),compare?'All brands':'All stores')
+  options('sort',[...(compare?['Largest difference']:[]),'Lowest price','Highest price','Name A–Z'])
+  refresh()
+}
+options('availability',[...new Set(products.map(p=>p.availability))],'All stock statuses')
+for(const id of Object.keys(rows)) $(id).onclick=()=>tab(id)
+for(const id of ['search','filter','availability','sort']) $(id).oninput=refresh
+$('reset').onclick=()=>{
+  $('search').value=$('availability').value=''
+  savedOnly=false
+  tab(mode)
+}
+$('more').onclick=()=>{limit+=12;render()}
+$('saved').onclick=()=>{savedOnly=!savedOnly;refresh()}
+$('close').onclick=()=>$('details').close()
+tab(mode)
+</script>
+</body>
+</html>

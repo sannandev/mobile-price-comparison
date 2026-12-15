@@ -185,7 +185,8 @@ The MobileCompare dashboard provides:
 - Product search.
 - Brand and retailer filtering.
 - Availability filtering.
-- Price sorting.
+- Sorting by price, name or price difference.
+- Saved phones stored in the browser.
 - Side-by-side price comparisons.
 - Product images.
 - Ratings and review counts.
@@ -193,7 +194,7 @@ The MobileCompare dashboard provides:
 - Highlighting of lower listed prices.
 
 The dashboard is generated as a standalone HTML file
-with embedded product data.
+with embedded product data using `dashboard.template`.
 
 It can be opened directly in a browser without
 installing Streamlit or running a Python server.
